@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@plugin "@iconify/tailwind4";
+
+@theme static {
+  --color-accent: var(--brand-accent, oklch(63.7% 0.237 25.331));
+  --color-on-accent: lch(from var(--color-accent) calc((66 - l) * infinity) 0 0);
+
+  --color-page: #fff;
+  --color-page-alt: var(--color-gray-100);
+  --color-stroke: var(--color-gray-200);
+  --color-content: var(--color-gray-700);
+  --color-content-alt: var(--color-gray-900);
+  --color-content-muted: var(--color-gray-500);
+
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-weight-body: 400;
+  --tracking-body: 0;
+
+  --radius-card: 1rem;
+
+  --container-content: 92rem;
+  --container-post: 46rem;
+  --container-sidebar: 18rem;
+
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --shadow-card: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+:root {
+  --brand-accent: #0095f6;
+  --rem-size: 16px;
+  --default-transition-duration: 0.15s;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --site-logo-height: 2.5rem;
+  --site-header-height: 6rem;
+  --site-sidebar-width: 18rem;
+  --content-max-width: 92rem;
+  --content-padding-x: 3rem;
+  --post-content-max-width: 46rem;
+
+  --button-padding: 0.675rem 1.25rem;
+  --button-height: 2.5rem;
+  --button-border-radius: 2.5rem;
+  --button-border: 1px solid var(--color-accent);
+  --button-color: var(--color-on-accent);
+  --button-background-color: var(--color-accent);
+  --button-shadow: 0 2px 2px 0 #ffffff4d inset;
+  --button-secondary-color: var(--color-content);
+  --button-secondary-background-color: var(--color-page-alt);
+  --button-secondary-border: 1px solid var(--color-stroke);
+
+  --input-font-size: var(--text-sm);
+  --input-font-size-md: 0.75rem;
+  --input-padding: 0.5rem 1rem;
+  --input-height: 2.375rem;
+  --input-border-radius: 2.5rem;
+  --input-background-color: var(--color-page);
+  --input-color: var(--color-content);
+  --input-border-color: var(--color-stroke);
+  --input-placeholder-color: var(--color-content-muted);
+  --input-ring-offset-width: 1px;
+  --input-ring-width: 2px;
+  --input-ring-color: var(--color-accent);
+  --input-disabled-opacity: 0.5;
+
+  --textarea-padding: 0.75rem 1rem;
+  --textarea-border-radius: var(--radius-xl);
+
+  --mark-background-color: var(--color-accent);
+  --pre-background-color: #f2f4f6;
+  --translate-factor: -1;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root {
+    --input-ring-color: color-mix(in srgb, var(--color-accent) 50%, transparent 50%);
+    --mark-background-color: color-mix(in srgb, var(--color-accent) 20%, transparent 80%);
+  }
+}
+
+[dir="rtl"] {
+  --translate-factor: 1;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --content-padding-x: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --content-padding-x: 1rem;
+    --site-header-height: 6rem;
+    --site-logo-height: 2rem;
+  }
+}
+
+[data-color-scheme="dark"] {
+  --color-page: var(--color-accent);
+  --color-page-alt: var(--color-accent);
+  --color-stroke: #ffffff26;
+  --color-content: #fafafa;
+  --color-content-alt: #fff;
+  --color-content-muted: #ddd;
+  --mark-background-color: var(--color-accent);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  [data-color-scheme="dark"] {
+    --color-page: color-mix(in srgb, var(--color-accent) 4%, #121212);
+    --color-page-alt: color-mix(in srgb, var(--color-accent) 4%, #1e1e1e);
+    --mark-background-color: color-mix(in srgb, var(--color-accent) 80%, transparent 20%);
+  }
+}
+
+html {
+  font-size: 16px;
+  font-size: var(--rem-size);
+  background-color: var(--color-page);
+  overflow-x: hidden;
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-accent);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  font-feature-settings:
+    "ss01" 0,
+    "ss02" 0,
+    "ss03" 0;
+  line-height: var(--text-base--line-height);
+  letter-spacing: var(--tracking-body);
+  font-optical-sizing: auto;
+  color: var(--color-content);
+  font-style: normal;
+}
+
+*,
+:before,
+:after {
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  border-color: var(--color-stroke);
+  -webkit-user-drag: none;
+}
